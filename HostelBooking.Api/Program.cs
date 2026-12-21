@@ -1,5 +1,7 @@
-using Microsoft.EntityFrameworkCore;
 using HostelBooking.Api.Data;
+using HostelBooking.Api.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +10,11 @@ var connectionStrings = builder.Configuration.GetConnectionString("HostelBooking
 
 builder.Services.AddDbContext<HostelBookingContext>(option => 
     option.UseNpgsql(connectionStrings));
+
+builder.Services
+    .AddIdentity<UserModel, IdentityRole<Guid>>()
+    .AddEntityFrameworkStores<HostelBookingContext>()
+    .AddDefaultTokenProviders();
 
 // Add services to the container.
 builder.Services.AddControllers();
