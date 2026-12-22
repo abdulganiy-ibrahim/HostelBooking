@@ -7,7 +7,7 @@ export interface Booking {
     hostelName: string;
     blockName: string;
     roomType: string;
-    roomNumber?: string;
+    roomNumber?: string | null;
     price: number;
     bookedAt: string;
     status: BookingStatus;
