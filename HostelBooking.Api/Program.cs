@@ -1,5 +1,6 @@
 using HostelBooking.Api.Data;
 using HostelBooking.Api.Models;
+using HostelBooking.Api.Storage;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -37,6 +38,8 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+builder.Services.AddScoped<IMediaStorage, LocalMediaStorage>();
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -61,5 +64,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.UseStaticFiles();
 
 app.Run();

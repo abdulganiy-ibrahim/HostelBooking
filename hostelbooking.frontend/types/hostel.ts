@@ -18,7 +18,7 @@ export interface Hostel {
     price: number;
     description: string;
     mediaUrl?: string;
-    mediaType?: "image" | "video";
+    mediaType?: "image" | "video" | null;
     blocks: HostelBlock[];
     createdAt: string;
 }
