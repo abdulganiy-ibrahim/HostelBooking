@@ -25,7 +25,10 @@ builder.Services.AddDbContext<HostelBookingContext>(option =>
     option.UseNpgsql(connectionStrings));
 
 builder.Services
-    .AddIdentity<UserModel, IdentityRole<Guid>>()
+    .AddIdentity<UserModel, IdentityRole<Guid>>(options =>
+    {
+        options.User.RequireUniqueEmail = true;
+    })
     .AddEntityFrameworkStores<HostelBookingContext>()
     .AddDefaultTokenProviders();
 

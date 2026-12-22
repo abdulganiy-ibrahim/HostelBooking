@@ -1,4 +1,4 @@
-export type UserRole = "Student" | "Admin";
+export type UserRole = "student" | "admin";
 
 export interface AuthUser {
     id: string;
@@ -7,6 +7,11 @@ export interface AuthUser {
     role: UserRole;
 }
 
-export interface AuthResponse {
-    user: AuthUser;
+/** Exactly what GET /auth/me returns from the backend */
+export interface UserDto {
+    id: string;
+    userName: string;
+    email: string;
+    role: string;
+    createdAt: string;
 }

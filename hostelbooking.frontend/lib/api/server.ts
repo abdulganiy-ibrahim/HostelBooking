@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { API_BASE_URL } from "./config";
 import { ApiError } from "./errors";
+import { buildApiError } from "./parse-error";
 
 /** Server-side GET that forwards the visitor's cookies, so the backend knows who is asking. */
 export async function serverFetch<T>(path: string): Promise<T> {
@@ -19,7 +20,7 @@ export async function serverFetch<T>(path: string): Promise<T> {
     const data = await response.json().catch(() => null);
 
     if (!response.ok) {
-        throw new ApiError(data?.message ?? "Request failed.", response.status, data?.errors);
+        throw buildApiError(response.status, data);
     }
 
     return data as T;

@@ -1,5 +1,6 @@
 import { API_BASE_URL } from "./config";
 import { ApiError } from "./errors";
+import { buildApiError } from "./parse-error";
 
 interface RequestOptions {
     method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
@@ -25,11 +26,7 @@ export async function apiFetch<T>(path: string, { method = "GET", body }: Reques
     const data = await response.json().catch(() => null);
 
     if (!response.ok) {
-        throw new ApiError(
-            data?.message ?? "Something went wrong. Please try again.",
-            response.status,
-            data?.errors
-        );
+        throw buildApiError(response.status, data);
     }
 
     return data as T;

@@ -39,7 +39,7 @@ export function SignInForm() {
         setServerError(null);
 
         try {
-            const { user } = await authService.login(values);
+            const user = await authService.login(values);
             toast.success(`You're logged in. Welcome back, ${user.username}!`);
             navigate(isAdmin(user) ? ROUTES.admin : ROUTES.hostels, { refresh: true });
         } catch (error) {
