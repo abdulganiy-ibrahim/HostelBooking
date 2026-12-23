@@ -11,7 +11,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace HostelBooking.Api.Migrations
 {
-    [DbContext(typeof(HostelBookingContext))]
+    [DbContext(typeof(AppDbContext))]
     [Migration("20261221015000_InitialCreate")]
     partial class InitialCreate
     {

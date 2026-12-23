@@ -1,6 +1,6 @@
 import { formatCurrency, formatDate } from "@/lib/utils/format";
 import type { Booking } from "@/types/booking";
-import { BookingStatusBadge } from "./BookingStatusBadge";
+import { BookingStatusBadge } from "../booking/BookingStatusBadge";
 
 const columns = ["Student", "Hostel · Block", "Room", "Price", "Booked on", "Status"];
 

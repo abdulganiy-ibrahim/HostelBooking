@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CalendarX2 } from "lucide-react";
 import { BookingCard } from "@/components/admin/BookingCard";
 import { BookingsTable } from "@/components/admin/BookingsTable";
-import { PageHeader } from "@/components/admin/PageHeader";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { getBookings } from "@/services/booking.server";
 

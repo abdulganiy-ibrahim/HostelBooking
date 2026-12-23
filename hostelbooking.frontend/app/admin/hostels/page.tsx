@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Building2, Plus } from "lucide-react";
 import { HostelCard } from "@/components/admin/HostelCard";
-import { PageHeader } from "@/components/admin/PageHeader";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { ROUTES } from "@/constants/routes";
