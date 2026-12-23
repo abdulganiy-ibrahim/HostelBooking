@@ -2,22 +2,33 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { adminNavItems } from "@/data/admin-nav";
 import type { NavItem } from "@/types/navigation";
+import { type LucideIcon, Building2, CalendarCheck, PlusCircle } from "lucide-react";
 
-export function AdminNav({ variant }: { variant: "sidebar" | "tabs" }) {
+interface DashboardNavProps {
+    items: NavItem[];
+    variant: "sidebar" | "tabs";
+}
+
+const icons: { [key: string]: LucideIcon } = {
+    "building-2": Building2,
+    "calendar-check": CalendarCheck,
+    "plus-circle": PlusCircle
+} satisfies Record<string, LucideIcon>;
+
+export function DashboardNav({ items, variant }: DashboardNavProps) {
     const pathname = usePathname();
     const isActive = (item: NavItem) =>
         item.exact ? pathname === item.href : pathname.startsWith(item.href);
 
     if (variant === "tabs") {
         return (
-            <ul className="grid grid-cols-3">
-                {adminNavItems.map((item) => {
+            <ul className="flex">
+                {items.map((item) => {
                     const active = isActive(item);
-                    const Icon = item.icon;
+                    const Icon = icons[item.icon];
                     return (
-                        <li key={item.href}>
+                        <li key={item.href} className="flex-1">
                             <Link
                                 href={item.href}
                                 aria-current={active ? "page" : undefined}
@@ -41,9 +52,9 @@ export function AdminNav({ variant }: { variant: "sidebar" | "tabs" }) {
 
     return (
         <ul className="space-y-1 px-3">
-            {adminNavItems.map((item) => {
+            {items.map((item) => {
                 const active = isActive(item);
-                const Icon = item.icon;
+                const Icon = icons[item.icon];
                 return (
                     <li key={item.href}>
                         <Link

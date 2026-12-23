@@ -1,10 +1,18 @@
 import type { ReactNode } from "react";
 import { Logo } from "@/components/ui/Logo";
 import type { AuthUser } from "@/types/auth";
-import { AdminNav } from "./AdminNav";
+import type { NavItem } from "@/types/navigation";
+import { DashboardNav } from "./DashboardNav";
 import { LogoutButton } from "./LogoutButton";
 
-export function AdminShell({ user, children }: { user: AuthUser; children: ReactNode }) {
+interface DashboardShellProps {
+    user: AuthUser;
+    navItems: NavItem[];
+    label: string; // accessible name for the navigation, e.g. "Admin"
+    children: ReactNode;
+}
+
+export function DashboardShell({ user, navItems, label, children }: DashboardShellProps) {
     return (
         <div className="min-h-dvh flex-1 bg-surface/40 lg:pl-64">
             {/* Laptop: sidebar */}
@@ -13,8 +21,8 @@ export function AdminShell({ user, children }: { user: AuthUser; children: React
                     <Logo />
                 </div>
 
-                <nav aria-label="Admin" className="mt-4">
-                    <AdminNav variant="sidebar" />
+                <nav aria-label={label} className="mt-4">
+                    <DashboardNav items={navItems} variant="sidebar" />
                 </nav>
 
                 <div className="mt-auto space-y-2 border-t border-border p-4">
@@ -43,10 +51,10 @@ export function AdminShell({ user, children }: { user: AuthUser; children: React
 
             {/* Phone and tablet: bottom tab bar */}
             <nav
-                aria-label="Admin"
+                aria-label={label}
                 className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
             >
-                <AdminNav variant="tabs" />
+                <DashboardNav items={navItems} variant="tabs" />
             </nav>
         </div>
     );

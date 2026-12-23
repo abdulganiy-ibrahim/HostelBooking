@@ -18,7 +18,46 @@ export interface Hostel {
     price: number;
     description: string;
     mediaUrl?: string;
-    mediaType?: "image" | "video";
+    mediaType?: "image" | "video" | null;
     blocks: HostelBlock[];
     createdAt: string;
+}
+
+export interface RoomTypeDetails {
+    id: string;
+    name: string;
+    price: number;
+    availableRooms: number;
+}
+
+export interface BlockDetails {
+    id: string;
+    name: string;
+    description?: string | null;
+    roomTypes: RoomTypeDetails[];
+}
+
+export interface HostelListItem {
+    id: string;
+    name: string;
+    description: string;
+    price: number;
+    mediaUrl?: string | null;
+    mediaType?: "image" | "video" | null;
+    availableRooms: number;
+}
+
+export interface HostelDetails {
+    id: string;
+    name: string;
+    description: string;
+    price: number;
+    mediaUrl?: string | null;
+    mediaType?: "image" | "video" | null;
+    blocks: BlockDetails[];
+}
+
+export interface RoomSelection {
+    block: BlockDetails;
+    room: RoomTypeDetails;
 }

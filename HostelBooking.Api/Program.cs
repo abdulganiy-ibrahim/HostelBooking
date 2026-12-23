@@ -1,5 +1,7 @@
 using HostelBooking.Api.Data;
 using HostelBooking.Api.Models;
+using HostelBooking.Api.Services;
+using HostelBooking.Api.Storage;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,7 +23,7 @@ builder.Services.AddCors(options =>
 var connectionStrings = builder.Configuration.GetConnectionString("HostelBookingDB")
     ?? throw new InvalidOperationException("Connection string 'HostelBookingDB' is not found.");
 
-builder.Services.AddDbContext<HostelBookingContext>(option => 
+builder.Services.AddDbContext<AppDbContext>(option => 
     option.UseNpgsql(connectionStrings));
 
 builder.Services
@@ -29,7 +31,7 @@ builder.Services
     {
         options.User.RequireUniqueEmail = true;
     })
-    .AddEntityFrameworkStores<HostelBookingContext>()
+    .AddEntityFrameworkStores<AppDbContext>()
     .AddDefaultTokenProviders();
 
 builder.Services.ConfigureApplicationCookie(options =>
@@ -55,6 +57,11 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+// register services with dependency injection
+builder.Services.AddScoped<IMediaStorage, LocalMediaStorage>();
+builder.Services.AddScoped<IBookingService, BookingService>();
+builder.Services.AddScoped<IHostelService, HostelsService>();
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -79,5 +86,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.UseStaticFiles();
 
 app.Run();
