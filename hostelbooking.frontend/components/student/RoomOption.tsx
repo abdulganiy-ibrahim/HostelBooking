@@ -3,28 +3,29 @@ import { formatCurrency } from "@/lib/utils/format";
 import type { RoomTypeDetails } from "@/types/hostel";
 
 interface RoomOptionProps {
-  room: RoomTypeDetails;
-  selected: boolean;
-  onSelect: () => void;
+    room: RoomTypeDetails;
+    selected: boolean;
+    onSelect: () => void;
+    disabled?: boolean; // e.g. the student already has a booking
 }
 
-export function RoomOption({ room, selected, onSelect }: RoomOptionProps) {
+export function RoomOption({ room, selected, onSelect, disabled = false }: RoomOptionProps) {
   const soldOut = room.availableRooms <= 0;
+  const unavailable = soldOut || disabled;
   const low = !soldOut && room.availableRooms <= 3;
 
   return (
-    <button
-      type="button"
-      onClick={onSelect}
-      disabled={soldOut}
-      aria-pressed={selected}
-      className={`flex w-full items-center gap-4 rounded-xl border p-4 text-left transition ${
-        selected
-          ? "border-primary bg-primary-soft ring-4 ring-brand-100"
-          : soldOut
-            ? "cursor-not-allowed border-border bg-ink-50 opacity-60"
-            : "border-border bg-white hover:border-brand-300"
-      }`}
+     <button
+        type="button"
+        onClick={onSelect}
+        disabled={unavailable}
+        aria-pressed={selected}
+        className={`flex w-full items-center gap-4 rounded-xl border p-4 text-left transition ${selected
+            ? "border-primary bg-primary-soft ring-4 ring-brand-100"
+            : unavailable
+                ? "cursor-not-allowed border-border bg-ink-50 opacity-60"
+                : "border-border bg-white hover:border-brand-300"
+        }`}
     >
       <span
         className={`grid size-6 shrink-0 place-items-center rounded-full border-2 transition ${

@@ -10,8 +10,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace HostelBooking.Api.Migrations
 {
-    [DbContext(typeof(HostelBookingContext))]
-    partial class HostelBookingContextModelSnapshot : ModelSnapshot
+    [DbContext(typeof(AppDbContext))]
+    partial class AppDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
@@ -46,6 +46,44 @@ namespace HostelBooking.Api.Migrations
                         .IsUnique();
 
                     b.ToTable("Blocks");
+                });
+
+            modelBuilder.Entity("HostelBooking.Api.Models.BookingModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("BookedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<string>("RoomNumber")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("RoomTypeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoomTypeId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasFilter("\"Status\" <> 'Cancelled'");
+
+                    b.ToTable("Bookings");
                 });
 
             modelBuilder.Entity("HostelBooking.Api.Models.HostelModel", b =>
@@ -91,6 +129,9 @@ namespace HostelBooking.Api.Migrations
                     b.Property<Guid>("BlockId")
                         .HasColumnType("uuid");
 
+                    b.Property<int>("BookedRooms")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(40)
@@ -108,7 +149,10 @@ namespace HostelBooking.Api.Migrations
                     b.HasIndex("BlockId", "Name")
                         .IsUnique();
 
-                    b.ToTable("RoomTypes");
+                    b.ToTable("RoomTypes", t =>
+                        {
+                            t.HasCheckConstraint("CK_RoomTypes_BookedRooms", "\"BookedRooms\" >= 0 AND \"BookedRooms\" <= \"TotalRooms\"");
+                        });
                 });
 
             modelBuilder.Entity("HostelBooking.Api.Models.UserModel", b =>
@@ -318,6 +362,25 @@ namespace HostelBooking.Api.Migrations
                         .IsRequired();
 
                     b.Navigation("Hostel");
+                });
+
+            modelBuilder.Entity("HostelBooking.Api.Models.BookingModel", b =>
+                {
+                    b.HasOne("HostelBooking.Api.Models.RoomTypeModel", "RoomType")
+                        .WithMany()
+                        .HasForeignKey("RoomTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("HostelBooking.Api.Models.UserModel", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("RoomType");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("HostelBooking.Api.Models.RoomTypeModel", b =>

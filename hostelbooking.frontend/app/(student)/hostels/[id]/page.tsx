@@ -7,14 +7,16 @@ import { RoomSelector } from "@/components/student/RoomSelector";
 import { ROUTES } from "@/constants/routes";
 import { formatCurrency } from "@/lib/utils/format";
 import { getHostelDetails } from "@/services/student-hostel.server";
+import { getMyBookings } from "@/services/my-booking.server";
 
 export const metadata: Metadata = { title: "Hostel details" };
 
 export default async function HostelDetailsPage(props: PageProps<"/hostels/[id]">) {
     const { id } = await props.params;
-    const hostel = await getHostelDetails(id);
-
+    const [hostel, bookings] = await Promise.all([getHostelDetails(id), getMyBookings()]);
     if (!hostel) notFound();
+
+    const activeBooking = bookings.find((booking) => booking.status !== "cancelled") ?? null;
 
     return (
         <>
@@ -44,7 +46,7 @@ export default async function HostelDetailsPage(props: PageProps<"/hostels/[id]"
                 </span>
             </div>
 
-            <RoomSelector hostelName={hostel.name} blocks={hostel.blocks} />
+            <RoomSelector hostelName={hostel.name} blocks={hostel.blocks} activeBooking={activeBooking} />
         </>
     );
 }

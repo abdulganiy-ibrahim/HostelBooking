@@ -13,18 +13,9 @@ namespace HostelBooking.Api.Controllers;
 [ApiController]
 [Route("api/admin/hostels")]
 [Authorize(Roles = "Admin")]
-public class HostelsController : ControllerBase
+public class AdminHostelsController(AppDbContext _db, IMediaStorage _media) : ControllerBase
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
-
-    private readonly HostelBookingContext _db;
-    private readonly IMediaStorage _media;
-
-    public HostelsController(HostelBookingContext db, IMediaStorage media)
-    {
-        _db = db;
-        _media = media;
-    }
 
     private string BaseUrl => $"{Request.Scheme}://{Request.Host}";
 

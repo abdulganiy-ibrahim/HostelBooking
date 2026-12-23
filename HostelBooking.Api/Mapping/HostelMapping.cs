@@ -42,4 +42,6 @@ public static class HostelMappings
                     .ToList()))
             .ToList(),
         hostel.CreatedAt);
+
+    private static int AvailableFor(RoomTypeModel room) => room.TotalRooms - room.BookedRooms;
 }

@@ -18,4 +18,6 @@ public class RoomTypeModel
 
     public Guid BlockId { get; set; }
     public BlockModel Block { get; set; } = null!;
+
+    public int BookedRooms { get; set; }
 }
