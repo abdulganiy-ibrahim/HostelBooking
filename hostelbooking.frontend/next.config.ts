@@ -1,20 +1,24 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
+    /* config options here */
+    experimental: {
     agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
-  turbopack: {
+    },
+    cacheComponents: true,
+    partialPrefetching: true,
+    turbopack: {
     rules: {
-      "*.css": {
+        "*.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
-      },
+        },
     },
-  },
+    },
+    async rewrites() {
+        const apiUrl = process.env.API_URL ?? "http://localhost:5000";
+        return [{ source: "/api/:path*", destination: `${apiUrl}/api/:path*` }];
+    },
 };
 
 export default nextConfig;
