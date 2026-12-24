@@ -1,4 +1,4 @@
-﻿using HostelBooking.Api.Data; // your DbContext namespace
+﻿using HostelBooking.Api.Data;
 using HostelBooking.Api.Models;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
@@ -7,8 +7,6 @@ namespace HostelBooking.Api.Services;
 
 public class BookingService(AppDbContext db, ILogger<BookingService> logger) : IBookingService
 {
-    private const int UniqueIndexViolation = 2601;
-    private const int UniqueConstraintViolation = 2627;
 
     public async Task<BookingResult> CreateAsync(Guid userId, Guid roomTypeId, CancellationToken ct)
     {
