@@ -15,6 +15,14 @@ const nextConfig: NextConfig = {
         },
     },
     },
+    async rewrites() {
+        return [
+            {
+                source: "/api/:path*",
+                destination: "https://hostelbooking-61p0.onrender.com/api/:path*",
+            },
+        ];
+    },
 };
 
 export default nextConfig;
