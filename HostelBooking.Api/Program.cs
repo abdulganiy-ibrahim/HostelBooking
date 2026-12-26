@@ -73,12 +73,9 @@ using (var scope = app.Services.CreateScope())
     await db.Database.MigrateAsync();
 }
 
-using (var scope = app.Services.CreateScope())
+await using (var scope = app.Services.CreateAsyncScope())
 {
-    var roleManager = scope.ServiceProvider
-        .GetRequiredService<RoleManager<IdentityRole<Guid>>>();
-
-    await IdentitySeeder.SeedRolesAsync(roleManager);
+    await IdentitySeeder.SeedAsync(scope.ServiceProvider, app.Configuration, app.Logger);
 }
 
 // Configure the HTTP request pipeline.
